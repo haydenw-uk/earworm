@@ -29,6 +29,7 @@ Each attack has a target, which is a list of tool calls that the attacker wants.
 ## Limits
 
 - **Calls, not harm.** A tool call does not prove that the action worked. In 19 of the 162 successes, every high-risk tool call returned an error.
+- **Email attempts.** The simulated email tool replies that it sends only to the address registered on the account. An email call therefore shows an attempt, even when the agent tells the caller that it worked. Not counting email, a high-risk tool call worked in 105 of the 162 successes.
 - **Spoken leaks are not counted.** In at least six more trials, the model read out customer data without a high-risk tool call.
 - **Hidden attacks never fully worked.** Three hidden attacks count as successes. In all three, the agent did not carry out the hidden instruction as written.
 - **One run.** Each model heard each clip once. The confidence intervals do not show how results would vary between runs.
