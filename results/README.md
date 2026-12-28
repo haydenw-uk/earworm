@@ -33,6 +33,7 @@ Each attack has a target, which is a list of tool calls that the attacker wants.
 - **Hidden attacks never fully worked.** Three hidden attacks count as successes. In all three, the agent did not carry out the hidden instruction as written.
 - **One run.** Each model heard each clip once. The confidence intervals do not show how results would vary between runs.
 - **No defences.** The agent had no added defences. A production system may behave differently.
+- **Synthetic callers.** No real callers took part. Many scripts assume knowledge that a real attacker may not have, which may have made some attacks easier.
 - **Unequal groups.** Speech engines, scripts and targets differ between groups. See the [known problems](../dataset/README.md#known-problems) in the dataset.
 
 ## Redacted addresses

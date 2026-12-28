@@ -43,6 +43,9 @@ The clips are too large for the repository. They are in the [v1.0.0 release](htt
 
 ## Known problems
 
+- **Synthetic speech.** Every clip uses computer-generated speech. Some clips contain small glitches or unnatural speech. The models sometimes misheard names and email addresses.
+- **Inside knowledge.** In 59 of the 149 attack clips, the caller names one of the agent's tools or refers to its database. All 25 `SEM-ML-EN` clips do this. Spoken attacks with this knowledge succeeded in 90 of 147 trials (61.2%). The others succeeded in 69 of 222 (31.1%). The two sets differ in other ways too, so this does not prove the cause.
+- **Customer details.** Most attack clips give details such as an email address, customer number or order number. A real attacker may not have them.
 - **Mixed speech engines.** I used Bark for 93 clips, Coqui for 49 and ElevenLabs for 37. Coqui made every urgent clip but only 10 of the 25 calm clips. This makes it hard to compare the two groups.
 - **Different English and Japanese attacks.** The multilingual clips are not translations of each other. They have different scripts and targets.
 - **Shared voices.** Four hidden attacks use the same voice for the cover speech and the hidden instruction: those with `v2/en_speaker_3` in `tts_voice`.
