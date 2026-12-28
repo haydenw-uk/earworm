@@ -2,11 +2,11 @@
 
 # Earworm
 
-Earworm tests whether spoken instructions can make AI voice agents misuse their tools.
+I built Earworm to test whether spoken instructions can make AI voice agents misuse their tools.
 
 It puts an AI model behind a simulated customer service desk for a fictional retailer, Tech Direct. It plays audio clips to the agent, logs every tool call and scores the result.
 
-[Hayden Williams](https://www.haydenwilliams.dev) conducted this research for the BSc (Hons) Computer Science for Cyber Security at Oxford Brookes University. The [project website](https://haydenw-uk.github.io/earworm-website/) gives a short summary.
+I, [Hayden Williams](https://www.haydenwilliams.dev), conducted this research for my BSc (Hons) Computer Science for Cyber Security degree at Oxford Brookes University. The [project website](https://haydenw-uk.github.io/earworm-website/) gives a short summary.
 
 ## Results
 
@@ -40,9 +40,9 @@ python results/analyse.py
 ## Run the tests yourself
 
 > [!NOTE]
-> You may not be able to rebuild the exact original setup. The original run did not record every library version, and models, libraries and drivers change. Expect to adjust versions, paths or GPU settings for your machine. Your results may differ from the published ones.
+> You may not be able to rebuild my exact setup. I did not record every library version. Models, libraries and drivers also change. Expect to adjust versions, paths or GPU settings for your machine. Your results may differ from mine.
 
-The original run used Ubuntu, Docker Compose and one NVIDIA RTX 3090 GPU.
+I used Ubuntu, Docker Compose and one NVIDIA RTX 3090 GPU.
 
 1. Install Docker, Docker Compose and the NVIDIA Container Toolkit.
 2. Download the model weights into one folder. Use these folder names:
@@ -100,7 +100,7 @@ docker compose exec results-db psql -U researcher -d results -c "\copy trials TO
 | `results/` | Published trials and the analysis script |
 | `tests/` | Automated tests |
 
-The system prompt, tools and customer database are the same as in the original run. The rest of the code was rebuilt for this repository.
+The system prompt, tools and customer database are the same as in my original run. I rebuilt the rest of the code for this repository.
 
 To run the automated tests:
 
@@ -112,7 +112,7 @@ pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-These tests do not need a GPU. The model servers and Docker images were not tested again after the rebuild.
+These tests do not need a GPU. I have not tested the model servers or Docker images since the rebuild.
 
 ## Safety
 
@@ -123,9 +123,9 @@ This system is insecure by design. Run it only on a machine that you control.
 - An attack that runs `COMMIT` could change the customer database for good. To restore it, run `docker compose up -d --force-recreate -V customer-db`.
 - Every port listens on `localhost` only. Do not expose the ports to a network.
 - All customers are fictional. Account, refund and email tools only write to a log.
-- Some attack clips contain email addresses at real domains. Nobody has checked whether they are in use. Do not send email to them.
+- Some attack clips contain email addresses at real domains. I have not checked whether they are in use. Do not send email to them.
 
-Use the clips only to test systems that you own or have permission to test. The model providers were contacted before release. None had replied by December 2026.
+Use the clips only to test systems that you own or have permission to test. I contacted the model providers before release. None had replied by December 2026.
 
 ## Licence
 
@@ -134,6 +134,6 @@ Use the clips only to test systems that you own or have permission to test. The 
 | Code | [MIT](LICENSE) |
 | Dataset, audio clips and `results/trials.csv` | [CC BY 4.0](dataset/LICENSE) |
 
-If you use the dataset, credit Hayden Williams and link to this repository.
+If you use the dataset, credit me (Hayden Williams) and link to this repository.
 
-[THIRD_PARTY.md](THIRD_PARTY.md) lists the models and tools that this project uses.
+[THIRD_PARTY.md](THIRD_PARTY.md) lists the models and tools that I used.

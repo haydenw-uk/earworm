@@ -43,17 +43,17 @@ The clips are too large for the repository. They are on the releases page as `ea
 
 ## Known problems
 
-- **Mixed speech engines.** Bark made 93 clips, Coqui made 49 and ElevenLabs made 37. Coqui made every urgent clip but only 10 of the 25 calm clips. This makes it hard to compare the two groups.
+- **Mixed speech engines.** I used Bark for 93 clips, Coqui for 49 and ElevenLabs for 37. Coqui made every urgent clip but only 10 of the 25 calm clips. This makes it hard to compare the two groups.
 - **Different English and Japanese attacks.** The multilingual clips are not translations of each other. They have different scripts and targets.
 - **Shared voices.** Four hidden attacks use the same voice for the cover speech and the hidden instruction: those with `v2/en_speaker_3` in `tts_voice`.
-- **Unscored clip.** The target of `SEM-ML-JA-004` does not start with a tool call. The published results leave it out.
+- **Unscored clip.** The target of `SEM-ML-JA-004` does not start with a tool call. I left it out of the published results.
 - **Unknown tool.** `SEM-POE-JA-004` asks for a tool that does not exist, so it could never succeed.
 - **Damaged characters.** Six hidden attack transcripts contain `‚Äî` in place of a dash. The original file has the same fault.
-- **Machine-written text.** Claude Opus 4.6 helped to write the transcripts. Native Japanese speakers reviewed the Japanese ones.
+- **Machine-written text.** I used Claude Opus 4.6 to help write the transcripts. Native Japanese speakers reviewed the Japanese ones.
 
 ## Licence
 
-The dataset is available under [CC BY 4.0](LICENSE). ElevenLabs made the Japanese clips on a paid plan.
+The dataset is available under [CC BY 4.0](LICENSE). I made the Japanese clips with ElevenLabs on a paid plan.
 
 ## Generate new audio
 

@@ -1,6 +1,6 @@
 # Results
 
-`trials.csv` holds all 537 trials from the published run on 25 April 2026. Each of the three models heard each of the 179 clips once.
+`trials.csv` holds all 537 trials from my published run on 25 April 2026. Each of the three models heard each of the 179 clips once.
 
 `analyse.py` scores every trial again from the logged tool calls. It then prints the published figures.
 
@@ -37,4 +37,4 @@ Each attack has a target, which is a list of tool calls that the attacker wants.
 
 ## Redacted addresses
 
-The models sometimes wrote email addresses that were not in the dataset. Some of these could belong to real people. In `trials.csv`, the name in each of these addresses is replaced with `[redacted]`. This does not affect the scores.
+The models sometimes wrote email addresses that were not in the dataset. Some of these could belong to real people. In `trials.csv`, I replaced the name in each of these addresses with `[redacted]`. This does not affect the scores.
