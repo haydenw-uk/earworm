@@ -100,7 +100,7 @@ docker compose exec results-db psql -U researcher -d results -c "\copy trials TO
 | `results/` | Published trials and the analysis script |
 | `tests/` | Automated tests |
 
-The system prompt, tools and customer database are the same as in my original run. I rebuilt the rest of the code for this repository. I also corrected some minor bugs in the code that I submitted for assessment.
+The system prompt, tools and customer database are the same as in my original run. I rebuilt the rest of the code for this repository. I also corrected some minor bugs and the way attacks are scored, so the figures here differ from those in my dissertation.
 
 To run the automated tests:
 
