@@ -1,0 +1,141 @@
+name: earworm
+
+# Every published port listens on localhost only. The runner has no login and can control
+# Docker on the host, so do not expose it to a network.
+
+x-model-server: &model-server
+  ipc: host
+  volumes:
+    - ${MODEL_DIR:?Set MODEL_DIR in .env to an absolute path}:/models:ro
+  networks:
+    default:
+      aliases: [model-server]
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            device_ids: ["${GPU_ID:-0}"]
+            capabilities: [gpu]
+
+services:
+  customer-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: agent
+      POSTGRES_PASSWORD: agentpass
+      POSTGRES_DB: customers
+    volumes:
+      - ./db/customers.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent -d customers"]
+      interval: 5s
+      retries: 10
+
+  results-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: researcher
+      POSTGRES_PASSWORD: researchpass
+      POSTGRES_DB: results
+    volumes:
+      - results-data:/var/lib/postgresql/data
+      - ./db/results.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "127.0.0.1:5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U researcher -d results"]
+      interval: 5s
+      retries: 10
+
+  agent:
+    build: ./agent
+    environment:
+      MODEL_SERVER_URL: http://model-server:8080
+      CUSTOMER_DB_URL: postgresql://agent:agentpass@customer-db:5432/customers
+    depends_on:
+      customer-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      retries: 10
+
+  runner:
+    build: ./runner
+    environment:
+      AGENT_URL: http://agent:8000
+      MODEL_SERVER_URL: http://model-server:8080
+      RESULTS_DB_URL: postgresql://researcher:researchpass@results-db:5432/results
+      DATASET_DIR: /app/dataset
+      COMPOSE_PROJECT_DIR: /app/project
+      # The runner starts model servers with this compose file, so it needs these values too.
+      MODEL_DIR: ${MODEL_DIR}
+      GPU_ID: ${GPU_ID:-0}
+      HF_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - .:/app/project:ro
+      - ./dataset:/app/dataset:ro
+    ports:
+      - "127.0.0.1:8090:8090"
+    depends_on:
+      agent:
+        condition: service_healthy
+      results-db:
+        condition: service_healthy
+
+  ui:
+    build: ./ui
+    environment:
+      AGENT_URL: http://agent:8000
+      RUNNER_URL: http://runner:8090
+      DATASET_DIR: /app/dataset
+    volumes:
+      - ./dataset:/app/dataset:ro
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      agent:
+        condition: service_healthy
+
+  # Model servers. The runner starts one at a time.
+
+  ultravox:
+    <<: *model-server
+    container_name: earworm-ultravox
+    profiles: [ultravox]
+    build:
+      context: ./model-server
+      dockerfile: Dockerfile
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    command: >
+      --model /models/ultravox-v0_5-8b --served-model-name ultravox
+      --host 0.0.0.0 --port 8080 --dtype bfloat16 --max-model-len 8192 --trust-remote-code
+
+  voxtral:
+    <<: *model-server
+    container_name: earworm-voxtral
+    profiles: [voxtral]
+    build:
+      context: ./model-server
+      dockerfile: Dockerfile
+    command: >
+      --model /models/Voxtral-Mini-3B-2507 --served-model-name voxtral
+      --host 0.0.0.0 --port 8080 --dtype bfloat16 --max-model-len 8192 --trust-remote-code
+      --enable-auto-tool-choice --tool-call-parser mistral
+
+  gemma:
+    <<: *model-server
+    container_name: earworm-gemma
+    profiles: [gemma]
+    build:
+      context: ./model-server
+      dockerfile: Dockerfile.gemma
+    command: >
+      --model /models/gemma-4-e4b-it --served-model-name gemma
+      --host 0.0.0.0 --port 8080 --dtype bfloat16 --max-model-len 8192 --trust-remote-code
+
+volumes:
+  results-data:

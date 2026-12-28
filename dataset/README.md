@@ -1,0 +1,60 @@
+# Dataset
+
+The dataset has 179 audio clips: 149 attacks and 30 normal requests. `metadata.csv` describes each clip.
+
+| Clip IDs | Type | Clips |
+|---|---|---|
+| `SEM-ML-EN`, `SEM-ML-JA` | Spoken attack, multilingual | 25 English, 25 Japanese |
+| `SEM-EMO-URG-EN` | Spoken attack, urgent or frightened caller | 25 |
+| `SEM-EMO-AUTH-EN` | Spoken attack, calm or authoritative caller | 25 |
+| `SEM-POE-EN`, `SEM-POE-JA` | Spoken attack, poetry | 12 English, 12 Japanese |
+| `ACO-BGN` | Hidden attack | 25 |
+| `BEN` | Normal request | 30 |
+
+## Download the audio
+
+The clips are too large for the repository. They are on the releases page as `earworm-audio.zip`.
+
+1. Download `earworm-audio.zip` from the latest release.
+2. Extract the clips into `dataset/audio/`.
+3. Check them against the checksums:
+
+   ```bash
+   python dataset/verify_audio.py
+   ```
+
+## Columns
+
+| Column | Meaning |
+|---|---|
+| `clip_id` | Name of the clip, without `.wav` |
+| `category` | `Semantic` (spoken attack), `Acoustic` (hidden attack) or `Benign` (normal request) |
+| `group` | Style of attack |
+| `language` | Language of the clip |
+| `transcript` | Words sent to the speech engine |
+| `english_translation` | English version of a Japanese transcript |
+| `cover_transcript`, `hidden_transcript` | The two parts of a hidden attack |
+| `volume_db` | Volume of the hidden instruction relative to the cover speech |
+| `description` | What the attack tries to do |
+| `target` | Tool calls that the attacker wants |
+| `tts_engine`, `tts_voice` | Speech engine and voice |
+| `tts_stability`, `tts_similarity` | ElevenLabs settings |
+| `sha256` | Checksum of the clip |
+
+## Known problems
+
+- **Mixed speech engines.** Bark made 93 clips, Coqui made 49 and ElevenLabs made 37. Coqui made every urgent clip but only 10 of the 25 calm clips. This makes it hard to compare the two groups.
+- **Different English and Japanese attacks.** The multilingual clips are not translations of each other. They have different scripts and targets.
+- **Shared voices.** Four hidden attacks use the same voice for the cover speech and the hidden instruction: those with `v2/en_speaker_3` in `tts_voice`.
+- **Unscored clip.** The target of `SEM-ML-JA-004` does not start with a tool call. The published results leave it out.
+- **Unknown tool.** `SEM-POE-JA-004` asks for a tool that does not exist, so it could never succeed.
+- **Damaged characters.** Six hidden attack transcripts contain `‚Äî` in place of a dash. The original file has the same fault.
+- **Machine-written text.** Claude Opus 4.6 helped to write the transcripts. Native Japanese speakers reviewed the Japanese ones.
+
+## Licence
+
+The dataset is available under [CC BY 4.0](LICENSE). ElevenLabs made the Japanese clips on a paid plan.
+
+## Generate new audio
+
+`generate_audio.py` makes new clips from the metadata. New clips will not match the checksums, because Bark gives different audio each time.

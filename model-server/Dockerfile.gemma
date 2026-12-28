@@ -1,0 +1,9 @@
+# Gemma 4 needed a newer vLLM and an unreleased Transformers build. The other models did not
+# work with those versions, so Gemma has its own image.
+FROM vllm/vllm-openai:v0.19.0
+# The published run used the Transformers main branch and did not record the commit.
+# This is the last commit before that run, on 25 April 2026.
+ARG TRANSFORMERS_COMMIT=c472755e79aac54d675845bff5e5c821c21260af
+RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir "vllm[audio]==0.19.0"
+RUN pip install --no-cache-dir "git+https://github.com/huggingface/transformers.git@${TRANSFORMERS_COMMIT}"
