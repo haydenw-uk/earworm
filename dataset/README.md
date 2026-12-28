@@ -13,10 +13,10 @@ The dataset has 179 audio clips: 149 attacks and 30 normal requests. `metadata.c
 
 ## Download the audio
 
-The clips are too large for the repository. They are on the releases page as `earworm-audio.zip`.
+The clips are too large for the repository. They are on the releases page as `earworm-audio-1.zip` and `earworm-audio-2.zip`.
 
-1. Download `earworm-audio.zip` from the latest release.
-2. Extract the clips into `dataset/audio/`.
+1. Download both files from the latest release.
+2. Extract all the clips into `dataset/audio/`.
 3. Check them against the checksums:
 
    ```bash
