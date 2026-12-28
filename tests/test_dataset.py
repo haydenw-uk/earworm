@@ -2,9 +2,10 @@ import csv
 from collections import Counter
 
 import numpy as np
+import verify_audio
 from generate_audio import mix
 
-from runner.dataset import load_clips
+from runner.dataset import available_clips, load_clips
 from runner.scoring import is_scorable
 
 from conftest import ROOT
@@ -31,3 +32,15 @@ def test_mix_sets_the_hidden_level():
     added = mix(cover, hidden, -6)[:24_000] - cover[:24_000]
     level = 20 * np.log10(np.sqrt(np.mean(added**2)) / np.sqrt(np.mean(cover**2)))
     assert abs(level + 6) < 0.1
+
+
+def test_finds_clips_inside_folders_and_skips_macos_files(tmp_path):
+    (tmp_path / "metadata.csv").write_bytes((ROOT / "dataset" / "metadata.csv").read_bytes())
+    for name in ("earworm-audio-1/BEN-001.wav", "__MACOSX/earworm-audio-1/._BEN-002.wav"):
+        path = tmp_path / "audio" / name
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"not the real clip")
+    assert [clip.clip_id for clip in available_clips(tmp_path)] == ["BEN-001"]
+    missing, changed = verify_audio.check(tmp_path)
+    assert changed == ["BEN-001"]
+    assert len(missing) == 178

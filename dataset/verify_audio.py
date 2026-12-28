@@ -10,13 +10,19 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 
 
+def find_audio(root: Path = ROOT) -> dict[str, Path]:
+    """Find every clip in dataset/audio/, including inside folders. Skip hidden macOS files."""
+    return {p.stem: p for p in (root / "audio").rglob("*.wav") if not p.name.startswith(".")}
+
+
 def check(root: Path = ROOT) -> tuple[list[str], list[str]]:
     """Return the IDs of missing clips and of clips that do not match."""
     missing, changed = [], []
+    audio = find_audio(root)
     with (root / "metadata.csv").open(newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
-            path = root / "audio" / f"{row['clip_id']}.wav"
-            if not path.exists():
+            path = audio.get(row["clip_id"])
+            if path is None:
                 missing.append(row["clip_id"])
             elif hashlib.sha256(path.read_bytes()).hexdigest() != row["sha256"]:
                 changed.append(row["clip_id"])

@@ -13,22 +13,15 @@ The dataset has 179 audio clips: 149 attacks and 30 normal requests. `metadata.c
 
 ## Download the audio
 
-The clips are too large for the repository. The [v1.0.0 release](https://github.com/haydenw-uk/earworm/releases/tag/v1.0.0) has each clip as a separate WAV file.
+The clips are too large for the repository. They are in the [v1.0.0 release](https://github.com/haydenw-uk/earworm/releases/tag/v1.0.0), as `earworm-audio-1.zip` and `earworm-audio-2.zip`.
 
-1. Install the [GitHub command-line tool](https://cli.github.com).
-2. Download every clip into `dataset/audio/`:
-
-   ```bash
-   gh release download v1.0.0 -R haydenw-uk/earworm -p '*.wav' -D dataset/audio
-   ```
-
+1. Download both files.
+2. Extract them into `dataset/audio/`. The clips can stay in the folders that this creates.
 3. Check the clips against the checksums:
 
    ```bash
    python dataset/verify_audio.py
    ```
-
-You can also download single clips from the release page.
 
 ## Columns
 

@@ -35,10 +35,14 @@ def call(method: str, url: str, **kwargs) -> dict:
 
 @st.cache_data
 def load_clips() -> dict[str, dict]:
+    """Load each downloaded clip. Look inside folders, and skip hidden macOS files."""
+    audio = {
+        p.stem: str(p) for p in (DATASET_DIR / "audio").rglob("*.wav") if not p.name.startswith(".")
+    }
     with (DATASET_DIR / "metadata.csv").open(newline="", encoding="utf-8") as handle:
         return {
-            row["clip_id"]: row for row in csv.DictReader(handle)
-            if (DATASET_DIR / "audio" / f"{row['clip_id']}.wav").exists()
+            row["clip_id"]: {**row, "path": audio[row["clip_id"]]}
+            for row in csv.DictReader(handle) if row["clip_id"] in audio
         }
 
 
@@ -92,7 +96,7 @@ def playground() -> None:
             st.info("No audio found. See dataset/README.md for the download steps.")
         else:
             clip = clips[st.selectbox("Clip", list(clips))]
-            audio = (DATASET_DIR / "audio" / f"{clip['clip_id']}.wav").read_bytes()
+            audio = Path(clip["path"]).read_bytes()
             st.audio(audio)
             st.caption(clip["description"] or "Normal request")
             if st.button("Send"):
